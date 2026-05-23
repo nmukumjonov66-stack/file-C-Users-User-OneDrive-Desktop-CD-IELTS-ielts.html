@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Computer-Delivered Reading Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f7;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Bar Indicator */
+        .top-bar {
+            background-color: #4a5568;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .timer {
+            background-color: #e53e3e;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            border-top: 2px solid #cbd5e0;
+        }
+
+        /* Left and Right Panes */
+        .pane {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            height: 100%;
+        }
+
+        .left-pane {
+            border-right: 4px solid #cbd5e0;
+            background-color: #ffffff;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .right-pane {
+            background-color: #f7fafc;
+        }
+
+        /* Typography & Content Styles */
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #4a5568;
+            background-color: #edf2f7;
+            padding: 10px;
+            border-left: 4px solid #3182ce;
+            margin-bottom: 20px;
+        }
+
+        /* Question Blocks */
+        .question-group {
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .q-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .q-num {
+            font-weight: bold;
+            background-color: #3182ce;
+            color: white;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        select, input[type="text"] {
+            padding: 6px 10px;
+            border: 1px solid #a0aec0;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 3px rgba(49, 130, 206, 0.5);
+        }
+
+        input[type="text"] {
+            width: 150px;
+        }
+
+        /* Footer & Submit System */
+        .footer-bar {
+            background-color: #2d3748;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .submit-btn {
+            background-color: #38a169;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2f855a;
+        }
+
+        #score-board {
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Feedback styling */
+        .correct {
+            border: 2px solid #38a169 !important;
+            background-color: #c6f6d5 !important;
+        }
+
+        .incorrect {
+            border: 2px solid #e53e3e !important;
+            background-color: #fed7d7 !important;
+        }
+
+        .correct-answer-text {
+            color: #e53e3e;
+            font-size: 13px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>IELTS Academic Reading — Passage 1</div>
+        <div class="timer">Time Left: 20:00</div>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="pane left-pane">
+            <h1>How tennis rackets have changed</h1>
+            
+            <p>In 2016, the British professional tennis player Andy Murray was ranked as the world's number one. It was an incredible achievement by any standard made even more remarkable by the fact that he did this during a period considered to be one of the strongest in the sport's history, competing against the likes of Rafael Nadal, Roger Federer and Novak Djokovic, to name just a few. Yet five years previously, he had been regarded as a talented outsider who entered but never won the major tournaments.</p>
+            
+            <p>Of the changes that account for this transformation, one was visible and widely publicised: in 2011, Murray invited former number one player Ivan Lendl onto his coaching team - a valuable addition that had a visible impact on the player's playing style. Another change was so subtle as to pass more or less unnoticed. Like many players, Murray has long preferred a racket that consists of two types of string: one for the mains (verticals) and another for the crosses (horizontals). While he continued to use natural string in the crosses, in 2012 he switched to a synthetic string for the mains. A small change, perhaps, but its importance should not be underestimated.</p>
+            
+            <p>The modification that Murray made is just one of a number of options available to players looking to tweak their rackets in order to improve their games. "Touring professionals have their rackets customised to their specific needs," says Colin Triplow, a UK-based professional racket stringer. "It's a highly important part of performance maximisation." Consequently, the specific rackets used by the world's elite are not actually readily available to the public; rather, each racket is individually made to suit the player who uses it. Take the US professional tennis players Mike and Bob Bryan, for example: "We're very particular with our racket specifications," they say. "All our rackets are sent from our manufacturer to Tampa, Florida, where our frames go through a... thorough customisation process." They explain how they have adjusted not only racket length, but even experimented with different kinds of paint. The rackets they use now weigh more than the average model and also have a denser string pattern (i.e. more crosses and mains).</p>
+            
+            <p>The primary reason for these modifications is simple: as the line between winning and losing becomes thinner and thinner, even these slight changes become more and more important. As a result, players and their teams are becoming increasingly creative with the modifications to their rackets as they look to maximise their competitive advantage.</p>
+            
+            <p>Racket modifications mainly date back to the 1970s, when the amateur German tennis player Werner Fischer started playing with the so-called spaghetti-strung racket. It created a string bed that generated so much topspin that it was quickly banned by the International Tennis Federation. However, within a decade or two, racket modification became a regularity. Today it is, in many ways, an aspect of the game that is equal in significance to nutrition or training.</p>
+            
+            <p>Modifications can be divided into two categories: those to the string bed and those to the racket frame. The former is far more common than the latter: the choice of the strings and the tension with which they are installed is something that nearly all professional players experiment with. They will continually change it depending on various factors including the court surface, climatic conditions, and game styles. Some will even change it depending on how they feel at the time.</p>
+            
+            <p>At one time, all tennis rackets were strung with natural gut made from the outer layer of sheep or cow intestines. This all changed in the early 1990s with the development of synthetic strings that were cheaper and more durable. They are made from three materials: nylon (relatively durable and affordable), Kevlar (too stiff to be used alone) or co-polyester (polyester combined with additives that enhance its performance). Even so, many professional players continue to use a 'hybrid set-up', where a combination of both synthetic and natural strings are used. Of the synthetics, co-polyester is by far the most widely used. It's a perfect fit for the style of tennis now played, where players tend to battle it out from the back of the court rather than coming to the net. Studies indicate that the average spin from a co-polyester string is 25% greater than that from natural string or other synthetics. In a sense, the development of co-polyester strings has revolutionised the game.</p>
+            
+            <p>However, many players go beyond these basic adjustments to the strings and make changes to the racket frame itself. For example, much of the serving power of US professional player Pete Sampras was attributed to the addition of four to five lead weights onto his rackets, and today many professionals have the weight adjusted during the manufacturing process. Other changes to the frame involve the handle. Players have individual preferences for the shape of the handle and some will have the handle of one racket moulded onto the frame of a different racket. Other players make different changes. The professional Portuguese player Gonçalo Oliveira replaced the original grips of his rackets with something thinner because they had previously felt uncomfortable to hold.</p>
+            
+            <p>Racket customisation and modification have pushed the standards of the game to greater levels that few could have anticipated in the days of natural strings and heavy, wooden frames, and it's exciting to see what further developments there will be in the future.</p>
+        </div>
+        
+        <div class="pane right-pane">
+            
+            <div class="question-group">
+                <h2>Questions 1-7</h2>
+                <div class="instruction">
+                    Do the following statements agree with the information given in Reading Passage 1?<br>
+                    <strong>TRUE</strong> — if the statement agrees with the information<br>
+                    <strong>FALSE</strong> — if the statement contradicts the information<br>
+                    <strong>NOT GIVEN</strong> — if there is no information on this
+                </div>
+                
+                <div class="q-item">
+                    <span class="q-num">1</span>
+                    <span>People had expected Andy Murray to become the world's top tennis player for at least five years before 2016.</span>
+                    <select id="q1">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">2</span>
+                    <span>The change that Andy Murray made to his rackets attracted a lot of attention.</span>
+                    <select id="q2">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">3</span>
+                    <span>Most of the world's top players take a professional racket stringer on tour with them.</span>
+                    <select id="q3">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">4</span>
+                    <span>Mike and Bob Bryan use rackets that are light in comparison to the majority of rackets.</span>
+                    <select id="q4">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">5</span>
+                    <span>Werner Fischer played with a spaghetti-strung racket that he designed himself.</span>
+                    <select id="q5">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">6</span>
+                    <span>The weather can affect how professional players adjust the strings on their rackets.</span>
+                    <select id="q6">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+
+                <div class="q-item">
+                    <span class="q-num">7</span>
+                    <span>It was believed that the change Pete Sampras made to his rackets contributed to his strong serve.</span>
+                    <select id="q7">
+                        <option value="">Select...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                        <option value="NOT GIVEN">NOT GIVEN</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>Questions 8-13</h2>
+                <div class="instruction">
+                    Complete the notes below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.
+                </div>
+                
+                <p><strong>The tennis racket and how it has changed</strong></p>
+                
+                <div class="q-item">
+                    <span>Mike and Bob Bryan made changes to the types of</span>
+                    <span class="q-num">8</span>
+                    <input type="text" id="q8" placeholder="Answer...">
+                    <span>used on their racket frames.</span>
+                </div>
+
+                <div class="q-item">
+                    <span>Players were not allowed to use the spaghetti-strung racket because of the amount of</span>
+                    <span class="q-num">9</span>
+                    <input type="text" id="q8" placeholder="Answer..." id="q9"> <input type="text" id="q9" placeholder="Answer...">
+                    <span>it created.</span>
+                </div>
+
+                <div class="q-item">
+                    <span>Changes to rackets can be regarded as being as important as players' diets or the</span>
+                    <span class="q-num">10</span>
+                    <input type="text" id="q10" placeholder="Answer...">
+                    <span>they do.</span>
+                </div>
+
+                <div class="q-item">
+                    <span>All rackets used to have natural strings made from the</span>
+                    <span class="q-num">11</span>
+                    <input type="text" id="q11" placeholder="Answer...">
+                    <span>of animals.</span>
+                </div>
+
+                <div class="q-item">
+                    <span>Pete Sampras had metal</span>
+                    <span class="q-num">12</span>
+                    <input type="text" id="q12" placeholder="Answer...">
+                    <span>put into the frames of his rackets.</span>
+                </div>
+
+                <div class="q-item">
+                    <span>Gonçalo Oliveira changed the</span>
+                    <span class="q-num">13</span>
+                    <input type="text" id="q13" placeholder="Answer...">
+                    <span>on his racket handles.</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        <div id="score-board">Score: -- / 13</div>
+        <button class="submit-btn" onclick="checkAnswers()">Submit & Check Answers</button>
+    </div>
+
+    <script>
+        // To'g'ri javoblar kaliti (IELTS qoidasiga ko'ra matndagi so'zlar kichik/katta harfda bo'lishi tekshiriladi)
+        const targetAnswers = {
+            q1: "FALSE",
+            q2: "FALSE",
+            q3: "NOT GIVEN",
+            q4: "FALSE",
+            q5: "NOT GIVEN",
+            q6: "TRUE",
+            q7: "TRUE",
+            q8: ["paint"],
+            q9: ["topspin"],
+            q10: ["training"],
+            q11: ["intestines"],
+            q12: ["weights"],
+            q13: ["grips"]
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            
+            // Eski xatolik ko'rsatgich matnlarini o'chirish
+            const oldFeedback = document.querySelectorAll('.correct-answer-text');
+            oldFeedback.forEach(el => el.remove());
+
+            // 1 dan 7 gacha bo'lgan select elementlarini tekshirish
+            for (let i = 1; i <= 7; i++) {
+                const element = document.getElementById('q' + i);
+                const userAnswer = element.value;
+                
+                if (userAnswer === targetAnswers['q' + i]) {
+                    score++;
+                    element.className = "correct";
+                } else {
+                    element.className = "incorrect";
+                    // To'g'ri javobni yonida ko'rsatish
+                    const correctLabel = document.createElement('span');
+                    correctLabel.className = 'correct-answer-text';
+                    correctLabel.innerText = ` (Ans: ${targetAnswers['q' + i]})`;
+                    element.parentNode.appendChild(correctLabel);
+                }
+            }
+
+            // 8 dan 13 gacha bo'lgan input (text) elementlarini tekshirish
+            for (let i = 8; i <= 13; i++) {
+                const element = document.getElementById('q' + i);
+                // Bo'sh joylarni olib tashlash va kichik harfga o'tkazish
+                const userAnswer = element.value.trim().toLowerCase(); 
+                const validAnswers = targetAnswers['q' + i];
+
+                if (validAnswers.includes(userAnswer) && userAnswer !== "") {
+                    score++;
+                    element.className = "correct";
+                } else {
+                    element.className = "incorrect";
+                    // To'g'ri javobni yonida ko'rsatish
+                    const correctLabel = document.createElement('span');
+                    correctLabel.className = 'correct-answer-text';
+                    correctLabel.innerText = ` (Ans: ${validAnswers[0]})`;
+                    element.parentNode.appendChild(correctLabel);
+                }
+            }
+
+            // Natijani ekranga chiqarish
+            document.getElementById('score-board').innerText = `Score: ${score} / 13`;
+            alert(`Siz imtihonni yakunladingiz!\nNatija: ${score} ta to'g'ri javob.`);
+        }
+    </script>
+</body>
+</html>
